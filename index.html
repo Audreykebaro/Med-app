@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Medication Reminder</title>
+  <link rel="stylesheet" href="Style/style.css">
+  <script src="js/script.js"></script>
+</head>
+<body>
+
+  <!-- Login Section -->
+  <section id="login-section">
+    <h2>Login</h2>
+    <form method="POST" action="/login">
+      <input type="text" name="username" placeholder="Username" required><br>
+      <input type="password" name="password" placeholder="Password" required><br>
+      <button type="submit">Login</button>
+    </form>
+    <p>New user? <a href="#" onclick="showSection('register-section')">Register here</a></p>
+  </section>
+
+  <!-- Register Section -->
+  <section id="register-section" style="display:none;">
+    <h2>Register</h2>
+    <form method="POST" action="/register">
+      <input type="text" name="username" placeholder="Username" required><br>
+      <input type="password" name="password" placeholder="Password" required><br>
+      <button type="submit">Register</button>
+    </form>
+    <p>Already have an account? <a href="#" onclick="showSection('login-section')">Login here</a></p>
+  </section>
+
+  <!-- Dashboard Section -->
+  {% if session.get('user_id') %}
+  <section id="dashboard-section">
+    <h2>Welcome, {{ session['username'] }}</h2>
+
+    <form id="medForm">
+      <input type="text" name="name" placeholder="Medication Name" required>
+      <input type="text" name="dosage" placeholder="Dosage" required>
+      <input type="time" name="time" required>
+      <button type="submit">Add Medication</button>
+    </form>
+
+    <table border="1">
+      <tr><th>Name</th><th>Dosage</th><th>Time</th><th>Status</th><th>Action</th></tr>
+      {% for med in meds %}
+      <tr>
+        <td>{{ med['name'] }}</td>
+        <td>{{ med['dosage'] }}</td>
+        <td>{{ med['time'] }}</td>
+        <td>{{ med['status'] }}</td>
+        <td>
+          <button onclick="updateStatus({{ med['id'] }}, 'Taken')">Taken</button>
+          <button onclick="updateStatus({{ med['id'] }}, 'Missed')">Missed</button>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    <a href="/logout">Logout</a>
+  </section>
+  {% endif %}
+
+</body>
+</html>
